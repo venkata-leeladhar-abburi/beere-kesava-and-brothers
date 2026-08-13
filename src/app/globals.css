@@ -1,26 +1,94 @@
 @import "tailwindcss";
 
+/* ═══════════════════════════════════════════════════════════════════════
+   BEERE KESAVA & BROTHERS — brand tokens
+   Re-created (not imported) from the BK Loom ERP design system
+   (frontend/src/styles/tokens.css) so this project has zero code
+   dependency on that repo, only shared visual values.
+   ═══════════════════════════════════════════════════════════════════════ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Burgundy — primary brand */
+  --bk-burgundy-950: #4A061B; /* deep wine */
+  --bk-burgundy-900: #6E0F2D; /* ★ brand primary */
+  --bk-burgundy-800: #872D44;
+  --bk-burgundy-700: #A63A55; /* hover */
+  --bk-burgundy-100: #FEE8EB;
+  --bk-burgundy-dark: #2C0913; /* footer / darkest panels */
+  --bk-burgundy-darker: #0D0207; /* hero backdrop */
+
+  /* Gold — accent / seal, decoration only */
+  --bk-gold-700: #845E04; /* gold text (accessible) */
+  --bk-gold-500: #C89B47; /* ★ brand gold */
+  --bk-gold-400: #CEAA6D;
+  --bk-gold-300: #E7C983; /* light gold */
+  --bk-gold-bright: #E3B85C;
+
+  /* Warm neutrals — "Silk Cream" */
+  --bk-cream-0: #FFFDFB;
+  --bk-cream-25: #FAF8F6; /* ★ page canvas */
+  --bk-cream-50: #F5F2EE; /* sunken */
+  --bk-cream-100: #EAE5E1;
+  --bk-cream-200: #D8D2CE; /* default border */
+
+  --bk-ink-900: #1D1814; /* ★ primary text */
+  --bk-ink-700: #4F4A45; /* secondary text */
+  --bk-ink-600: #69635E; /* tertiary text */
+
+  /* Fonts */
+  --font-display: var(--font-fraunces), 'Playfair Display', Georgia, serif;
+  --font-ui: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --background: var(--bk-cream-25);
+  --foreground: var(--bk-ink-900);
 }
 
 @theme inline {
+  --color-burgundy-950: var(--bk-burgundy-950);
+  --color-burgundy-900: var(--bk-burgundy-900);
+  --color-burgundy-800: var(--bk-burgundy-800);
+  --color-burgundy-700: var(--bk-burgundy-700);
+  --color-burgundy-100: var(--bk-burgundy-100);
+  --color-burgundy-dark: var(--bk-burgundy-dark);
+  --color-burgundy-darker: var(--bk-burgundy-darker);
+
+  --color-gold-700: var(--bk-gold-700);
+  --color-gold-500: var(--bk-gold-500);
+  --color-gold-400: var(--bk-gold-400);
+  --color-gold-300: var(--bk-gold-300);
+  --color-gold-bright: var(--bk-gold-bright);
+
+  --color-cream-0: var(--bk-cream-0);
+  --color-cream-25: var(--bk-cream-25);
+  --color-cream-50: var(--bk-cream-50);
+  --color-cream-100: var(--bk-cream-100);
+  --color-cream-200: var(--bk-cream-200);
+
+  --color-ink-900: var(--bk-ink-900);
+  --color-ink-700: var(--bk-ink-700);
+  --color-ink-600: var(--bk-ink-600);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-display: var(--font-display);
+  --font-ui: var(--font-ui);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Focus visibility */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--bk-burgundy-700);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+html {
+  scroll-behavior: smooth;
 }
