@@ -44,7 +44,7 @@ export default function AboutBrandPanel() {
       />
 
       <motion.img
-        src="/brand/bk-crest.png"
+        src="/brand/new-logo.jpg"
         alt="Sree Beere Kesava & Brothers Silks crest"
         initial={{ opacity: 0, scale: 0.92 }}
         animate={{ opacity: 1, scale: 1 }}
